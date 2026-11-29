@@ -43,17 +43,7 @@ class MainActivity : AppCompatActivity() {
         adapter.submitList(PokemonMock.pokemons)
 
         edtInputSearch.doOnTextChanged { text, _, _, _ ->
-            val filteredPokemons = if(text?.isBlank() == true){
-                PokemonMock.pokemons
-            } else {
-                PokemonMock.pokemons.filter { pokemon ->
-                    pokemon.name.contains(text.toString(), ignoreCase = true)
-
-                }
-            }
-
-            adapter.submitList(filteredPokemons)
-
+            adapter.submitList(PokemonMock.searchByName(text ?: ""))
         }
     }
 

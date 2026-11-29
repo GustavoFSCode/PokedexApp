@@ -1,0 +1,76 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install Android SDK Platform 37.0
+        run: sdkmanager 'platforms;android-37.0'
+      - name: Run unit tests
+        run: bash ./gradlew :app:testDebugUnitTest
+      - name: Upload test report
+        if: ${{ !cancelled() && hashFiles('app/build/reports/tests/testDebugUnitTest/index.html') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unit-test-report
+          path: app/build/reports/tests/testDebugUnitTest/
+      - name: Build debug APK
+        run: bash ./gradlew :app:assembleDebug
+      - name: Package demo
+        run: |
+          mkdir -p demo
+          cp app/build/outputs/apk/debug/app-debug.apk demo/Pokedex-demo.apk
+          cd demo
+          sha256sum Pokedex-demo.apk > Pokedex-demo.apk.sha256
+      - name: Upload demo
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pokedex-demo
+          path: demo/
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pokedex-demo
+          path: demo
+      - name: Publish tagged demo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists. Use an unused version tag."
+            exit 1
+          fi
+          cd demo
+          sha256sum -c Pokedex-demo.apk.sha256
+          gh release create "$RELEASE_TAG" --verify-tag --generate-notes -- \
+            Pokedex-demo.apk Pokedex-demo.apk.sha256

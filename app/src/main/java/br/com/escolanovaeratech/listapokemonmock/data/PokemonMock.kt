@@ -163,6 +163,11 @@ object PokemonMock {
     )
 
 
+    fun searchByName(query: CharSequence): List<PokemonModel> {
+        if (query.isBlank()) return pokemons
+        return pokemons.filter { it.name.contains(query, ignoreCase = true) }
+    }
+
     fun findById(id: Int): PokemonModel?{
         return pokemons.firstOrNull { it.id == id }
     }

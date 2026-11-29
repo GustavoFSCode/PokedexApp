@@ -1,68 +1,87 @@
-# Pokédex
-App Android da **Escola Nova Era Tech** que lista Pokémon, permite buscar e abre uma tela de detalhe. Os dados são **100% locais**: não há API, internet nem banco de dados.
+<h1 align="center">Pokédex</h1>
 
+<p align="center">
+Browse, search, and explore Pokémon in a native Android app with a bundled offline catalog. <br/>
+</p>
 
-<img width="260" alt="Screenshot_20260928_140506" src="https://github.com/user-attachments/assets/855ec7ae-c0e5-462b-800c-589339d0d6d7" />
-<img width="260" alt="Screenshot_20260928_140540" src="https://github.com/user-attachments/assets/b5e0830e-bf58-401c-a32b-d8481f40e524" />
-<img width="260" alt="Screenshot_20260928_140517" src="https://github.com/user-attachments/assets/7f9abcf0-395d-4b7a-b6f1-402b5311c107" />
+<p align="center">
+  <a href="https://github.com/GustavoFSCode/PokedexApp/actions/workflows/android.yml"><img alt="Android CI status" src="https://github.com/GustavoFSCode/PokedexApp/actions/workflows/android.yml/badge.svg?branch=main"></a>
+</p>
 
+<br>
 
-## O que o app faz
-- **Lista** com sprite, número (`#001`), nome e tipos
-- **Busca** em tempo real por nome, número ou tipo
-- **Detalhe** com descrição, altura, peso, chips de tipo e barras de estatísticas (HP, Ataque, Defesa, Ataque Esp., Defesa Esp., Velocidade)
-- **Favoritar** na tela de detalhe (estado só em memória; não persiste)
-Os 9 Pokémon vêm do object `PokemonMock`: Bulbasaur, Charmander, Squirtle, Pikachu, Meowth, Psyduck, Gengar, Eevee e Snorlax. Os sprites estão em `res/drawable`.
-## Stack
-| Item | Valor |
-| --- | --- |
-| Linguagem | Kotlin |
-| UI | Views XML + Material 3 (sem Compose) |
-| minSdk / targetSdk | 24 / 37 |
-| AGP | 9.4.1 |
-| Pacote | `br.com.escolanovaeratech.listapokemonmock` |
-Dependências principais: AppCompat, Material, ConstraintLayout, RecyclerView e Activity KTX.
-Não usa ViewModel, Navigation Component, Retrofit, Room, Hilt/Koin nem bibliotecas de imagem.
-## Arquitetura
-Arquitetura simples, centrada em Activities:
-```
-MainActivity  →  PokemonAdapter (ListAdapter + DiffUtil)
-                      ↓ clique (pokemon.id)
-              PokemonDetailActivity
-                      ↓
-                 PokemonMock.findById(id)
-```
-- **Model:** `Pokemon` (data class) e `PokemonType` (enum com cor e ícone)
-- **Dados:** `PokemonMock` — lista estática em memória
-- **UI:** Activities + XML + `findViewById`
-- **Navegação:** `Intent` explícito via `PokemonDetailActivity.createIntent(context, pokemonId)`
-## Estrutura
-```
-app/src/main/java/.../listapokemonmock/
-├── MainActivity.kt              # lista + busca
-├── PokemonDetailActivity.kt     # tela de detalhe
-├── adapter/PokemonAdapter.kt    # ListAdapter + ViewHolder
-├── data/PokemonMock.kt          # 9 Pokémon mockados
-└── model/
-    ├── Pokemon.kt
-    └── PokemonType.kt
-app/src/main/res/layout/
-├── activity_main.xml
-├── activity_pokemon_detail.xml
-├── item_pokemon.xml
-├── view_type_chip.xml
-├── view_detail_type_chip.xml
-└── view_stat_row.xml
-```
-## Como rodar
-Requisitos: Android Studio com SDK 37 e emulador/dispositivo **API 24+**.
-1. Abra o projeto no Android Studio
-2. Sync Gradle
-3. Run no emulador ou device
-Pela linha de comando:
+<p align="center">
+  <img alt="Pokédex app showing the catalog, a search for char, and Charmander's details" src=".github/banner-pokedex-en-us.png" width="100%">
+</p>
+
+## 🚀 Technologies
+
+- Kotlin and the Android SDK
+- XML layouts, AppCompat, Material Components, ConstraintLayout, and RecyclerView
+- Gradle, Android Gradle Plugin, JUnit 4, and GitHub Actions
+
+## 💻 Project
+
+Pokédex is a native Android learning project from Escola Nova Era Tech. It includes nine Pokémon in a local catalog and uses bundled artwork, so the app works offline.
+
+### Features and applied concepts
+
+- Browse Pokémon by name, Pokédex number, image, and color-coded type chips.
+- Filter the list as you type. Search matches part of a name regardless of case. Clear the query to restore the catalog.
+- Open a Pokémon's details to see its description, height, weight, and six base stats with color-coded bars.
+- The catalog uses RecyclerView with ListAdapter and DiffUtil. The detail screen receives the selected Pokémon ID through an explicit intent.
+
+Type `char` and tap Charmander. Its entry shows `#004`, height `0,6m`, weight `8.5kg`, and 39 HP. The app displays height with a decimal comma and weight with a decimal point.
+
+## ▶️ Running the project
+
+### Prerequisites
+
+- Android Studio with support for Android Gradle Plugin 9.4.1.
+- Android SDK Platform 37.0 and JDK 25 for the Gradle daemon. The project uses the Gradle 9.6.0 wrapper.
+- An emulator or Android device with API level 24 or later.
+
+### Clone the repository
+
 ```bash
-./gradlew :app:installDebug
+git clone https://github.com/GustavoFSCode/PokedexApp.git
+cd PokedexApp
 ```
 
-- ConstraintLayout, edge-to-edge e window insets
-A versão deste repositório é a referência polida (busca também por número e tipo, número formatado `#001`, botão de favoritar e layouts mais consistentes). A branch `aula` é o código escrito em sala, com os mesmos conceitos e nomes mais didáticos (`DetailActivity`, `PokemonModel`).
+Open the project in Android Studio, sync Gradle, select a device, and click **Run**. To install from the terminal, use the wrapper.
+
+```bash
+bash ./gradlew :app:installDebug
+```
+
+```powershell
+.\gradlew.bat :app:installDebug
+```
+
+After installing from the terminal, open **Pokédex** from the device's app launcher.
+
+## Tests and continuous integration
+
+```bash
+bash ./gradlew :app:testDebugUnitTest :app:assembleDebug
+```
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
+```
+
+JVM tests cover blank queries, case-insensitive partial matches, empty search results, and valid and invalid Pokémon IDs. UI navigation can be checked on an emulator or Android device. Gradle writes the HTML test report to `app/build/reports/tests/testDebugUnitTest/index.html`.
+
+GitHub Actions runs the JVM tests and builds the debug APK on pushes to `main`, pull requests targeting `main`, version tags, and manual runs.
+
+## Demo APK
+
+The local build produces `app/build/outputs/apk/debug/app-debug.apk`. Install it on Android API 24 or later with `adb install -r app/build/outputs/apk/debug/app-debug.apk`. An existing installation signed with a different key must be removed before installing this debug-signed build. Uninstalling clears that installation's app data.
+
+Successful [Actions runs](https://github.com/GustavoFSCode/PokedexApp/actions/workflows/android.yml) provide a `pokedex-demo` artifact containing `Pokedex-demo.apk` and its SHA-256 checksum. Sign in to GitHub and extract the downloaded archive. Versioned downloads appear on the [Releases page](https://github.com/GustavoFSCode/PokedexApp/releases) after a new version tag passes the build and publishes successfully.
+
+## Author
+
+Android project developed by Gustavo Ferreira as part of Escola Nova Era Tech training. [GitHub profile](https://github.com/GustavoFSCode)
+
+Pokémon artwork and branding belong to their respective rights holders.
