@@ -61,7 +61,7 @@ bash ./gradlew :app:installDebug
 
 After installing from the terminal, open **Pokédex** from the device's app launcher.
 
-## Tests and continuous integration
+## 🧪 Tests and continuous integration
 
 ```bash
 bash ./gradlew :app:testDebugUnitTest :app:assembleDebug
@@ -75,16 +75,16 @@ JVM tests cover blank queries, case-insensitive partial matches, empty search re
 
 GitHub Actions runs the JVM tests and builds the debug APK on pushes to `main`, pull requests targeting `main`, version tags, and manual runs.
 
-## Demo APK
+## 📦 Demo APK
 
 The local build produces `app/build/outputs/apk/debug/app-debug.apk`. Install it on Android API 24 or later with `adb install -r app/build/outputs/apk/debug/app-debug.apk`. An existing installation signed with a different key must be removed before installing this debug-signed build. Uninstalling clears that installation's app data.
 
 Successful [Actions runs](https://github.com/GustavoFSCode/PokedexApp/actions/workflows/android.yml) provide a `pokedex-demo` artifact containing `Pokedex-demo.apk` and its SHA-256 checksum. Sign in to GitHub and extract the downloaded archive. Versioned downloads appear on the [Releases page](https://github.com/GustavoFSCode/PokedexApp/releases) after a new version tag passes the build and publishes successfully.
 
-## Author
+## 👤 Author
 
 Android project developed by Gustavo Ferreira as part of Escola Nova Era Tech training. [GitHub profile](https://github.com/GustavoFSCode)
 
-## License
+## 📄 License
 
 The project code and documentation are available under the [MIT License](LICENSE). Dependencies retain their own licenses. Pokémon artwork and branding belong to their respective rights holders and are outside the scope of the MIT license.
