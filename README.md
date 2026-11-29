@@ -6,6 +6,7 @@ Browse, search, and explore Pokémon in a native Android app with a bundled offl
 
 <p align="center">
   <a href="https://github.com/GustavoFSCode/PokedexApp/actions/workflows/android.yml"><img alt="Android CI status" src="https://github.com/GustavoFSCode/PokedexApp/actions/workflows/android.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
 </p>
 
 <br>
@@ -84,4 +85,6 @@ Successful [Actions runs](https://github.com/GustavoFSCode/PokedexApp/actions/wo
 
 Android project developed by Gustavo Ferreira as part of Escola Nova Era Tech training. [GitHub profile](https://github.com/GustavoFSCode)
 
-Pokémon artwork and branding belong to their respective rights holders.
+## License
+
+The project code and documentation are available under the [MIT License](LICENSE). Dependencies retain their own licenses. Pokémon artwork and branding belong to their respective rights holders and are outside the scope of the MIT license.
