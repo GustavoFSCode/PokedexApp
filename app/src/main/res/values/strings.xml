@@ -11,6 +11,8 @@
     <string name="unfavorite">Remover dos favoritos</string>
     <string name="height_label">Altura</string>
     <string name="weight_label">Peso</string>
+    <string name="pokemon_height_value">%1$sm</string>
+    <string name="pokemon_weight_value">%1$skg</string>
     <string name="base_stats">Estatísticas base</string>
     <string name="stat_hp">HP</string>
     <string name="stat_attack">Ataque</string>
